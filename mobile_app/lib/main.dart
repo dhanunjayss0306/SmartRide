@@ -1,0 +1,3 @@
+import 'package:flutter/material.dart';
+void main()=>runApp(const SmartRideApp());
+class SmartRideApp extends StatelessWidget{const SmartRideApp({super.key});@override Widget build(BuildContext c)=>MaterialApp(home:Scaffold(appBar:AppBar(title:const Text('SmartRide')),body:ListView(children:const [ListTile(title:Text('Vehicle status')),ListTile(title:Text('Live location')),ListTile(title:Text('Route planner - preferred speed, legal limit wins')),ListTile(title:Text('Security Mode')),ListTile(title:Text('Emergency contacts')),ListTile(title:Text('Road-condition map - aggregated')),ListTile(title:Text('Helmet reminder - self confirm'))])));}
