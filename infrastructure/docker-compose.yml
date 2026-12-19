@@ -1,0 +1,4 @@
+services:
+  db: {image: postgis/postgis:16-3.4, environment: {POSTGRES_DB: smartride, POSTGRES_USER: smartride, POSTGRES_PASSWORD: change-me}, ports: ["5432:5432"]}
+  mqtt: {image: eclipse-mosquitto:2, ports: ["1883:1883"]}
+  api: {build: ../backend, ports: ["8000:8000"], depends_on: [db,mqtt]}
