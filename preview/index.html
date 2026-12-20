@@ -1,5 +1,155 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartRide</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Manrope:wght@400;600;800&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}body{margin:0;font-family:Manrope;background:#1E2229;color:#F8F9FA}header{display:flex;justify-content:space-between;padding:18px 28px;border-bottom:1px solid #2C323D}nav a{margin:0 10px;color:#F8F9FA;text-decoration:none;font-weight:600}.hero{padding:56px 28px;max-width:1100px;margin:auto}h1{font-family:Archivo;letter-spacing:-1px;font-size:56px;line-height:1;margin:0 0 16px}.blue{color:#FF3D00}p{font-size:19px;color:#B0B8C4;max-width:650px}.btn{background:#FF3D00;color:#1E2229;border:0;padding:14px 22px;border-radius:10px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;margin:auto;padding:0 28px 50px}.card{background:#2C323D;border:1px solid #3a414f;border-radius:16px;padding:22px}.card b{font-size:20px}.live{color:#00C853;font-weight:800}.speed{font-family:"IBM Plex Mono";font-size:64px;font-weight:800}@media(max-width:700px){h1{font-size:40px}.grid{grid-template-columns:1fr}nav{display:none}}
-</style></head><body><header><b>SmartRide</b><nav><a>Live</a><a>Route</a><a>Security</a><a>Family</a></nav><button class="btn">Open App</button></header>
-<section class="hero"><div class="live">● DEVICE ONLINE · VIZAG</div><h1>Your vehicle,<br><span class="blue">watching over you.</span></h1><p>Phone-independent safety: live location, speed warning, theft and tamper alerts, family view. Legal limit always wins.</p><button class="btn">See Live Vehicle</button></section>
-<section class="grid"><div class="card"><b>Live Speed</b><div class="speed">42</div>km/h · Limit 50 · Safe</div><div class="card"><b>Security Mode</b><p>Parked movement + tamper detection armed.</p><span class="live">ARMED</span></div><div class="card"><b>Helmet Reminder</b><p>Self-confirm before trip. No fake detection claim.</p><button class="btn">I am wearing helmet</button></div><div class="card"><b>Route Planner</b><p>Preferred speed 40, legal limit 50. Safer route recommended.</p></div><div class="card"><b>Emergency</b><p>Possible crash countdown, cancel, then family alert. Experimental until validated.</p></div><div class="card"><b>Road Map</b><p>Aggregated rough-road hotspots, confidence after calibration.</p></div></section></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartRide — safety that doesn't need your phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F1EEE6;--card:#FAF8F3;--ink:#15181D;--mute:#5E6470;--line:#D8D3C6;--sig:#E8431A;--road:#F2B705;--ok:#1F8A4C;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:auto;padding:0 28px}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:112%;letter-spacing:-.025em;margin:0;line-height:1}
+.mono{font-family:"IBM Plex Mono",monospace;font-weight:500}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;gap:10px;align-items:center;font:800 20px Archivo;font-stretch:115%;letter-spacing:-.02em}
+.logo i{width:26px;height:26px;background:var(--ink);border-radius:7px;position:relative}
+.logo i:after{content:"";position:absolute;left:12px;top:4px;bottom:4px;width:2px;background:repeating-linear-gradient(0deg,var(--road) 0 4px,transparent 4px 7px)}
+nav a{margin:0 16px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;opacity:.7;transition:opacity .2s}nav a:hover{opacity:1}
+.btn{font:600 15px "Instrument Sans";background:var(--ink);color:var(--paper);border:0;padding:12px 20px;border-radius:10px;cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:var(--sig)}.btn:active{transform:scale(.97)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--road);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:84px 0 72px}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,138,76,.5)}100%{box-shadow:0 0 0 10px rgba(31,138,76,0)}}
+h1{font-size:clamp(44px,6.4vw,84px);font-weight:900}
+h1 em{font-style:normal;background:linear-gradient(var(--road),var(--road)) 0 88%/0 .22em no-repeat;animation:mark 1s .6s forwards}
+@keyframes mark{to{background-size:100% .22em}}
+.lede{color:var(--mute);font-size:20px;max-width:520px;margin:26px 0 34px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.panel{background:var(--ink);color:var(--paper);border-radius:22px;padding:30px;position:relative;overflow:hidden}
+.panel .top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.gauge{position:relative;margin:10px auto 0;width:100%;max-width:340px}
+.gauge svg{width:100%;display:block}.gauge .read{position:absolute;inset:auto 0 6%;text-align:center}
+.read b{font:500 84px/1 "IBM Plex Mono";display:block;letter-spacing:-.04em}.read span{opacity:.6;font-size:14px}
+.arc{fill:none;stroke-width:14;stroke-linecap:butt}.bg{stroke:#2B3038}.val{stroke:var(--road);transition:stroke-dasharray .9s cubic-bezier(.3,.8,.3,1),stroke .3s}.val.over{stroke:var(--sig)}
+.state{display:flex;justify-content:space-between;border-top:1px solid #2B3038;margin-top:18px;padding-top:16px;font-size:14px}
+.pill{padding:3px 10px;border-radius:99px;background:#243A2D;color:#7FE0A4;font-size:13px;font-weight:600}.pill.over{background:#4A2118;color:#FF9C7F}
+.road{height:14px;background:var(--ink);position:relative;overflow:hidden}
+.road:after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:repeating-linear-gradient(90deg,var(--road) 0 28px,transparent 28px 56px);animation:drive 1.2s linear infinite}
+@keyframes drive{to{transform:translateX(-56px)}}
+section{padding:88px 0}h2{font-size:clamp(34px,4.4vw,52px);font-weight:800;max-width:720px}
+.sub{color:var(--mute);max-width:560px;margin:16px 0 44px;font-size:18px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .25s,border-color .25s}
+.c:hover{transform:translateY(-3px);border-color:var(--ink)}
+.c h3{font-size:22px;font-weight:700;margin:12px 0 8px}.c p{margin:0;color:var(--mute);font-size:15.5px}
+.k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.map{width:100%;height:190px;margin-top:18px;border-radius:10px;background:#E9E5D8;display:block}
+.st{stroke:#FAF8F3;stroke-width:7;fill:none}.st.t{stroke-width:3}
+.route{fill:none;stroke:var(--sig);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.in .route{animation:draw 3s .3s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.ping{fill:var(--sig);opacity:.25;transform-box:fill-box;transform-origin:center;animation:ping 1.8s infinite}@keyframes ping{to{transform:scale(2.6);opacity:0}}
+.sw{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.tog{width:58px;height:32px;border-radius:99px;background:#C9C4B6;border:0;position:relative;cursor:pointer;transition:background .25s}
+.tog:after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.tog[aria-pressed=true]{background:var(--ok)}.tog[aria-pressed=true]:after{transform:translateX(26px)}
+input[type=range]{width:100%;accent-color:var(--sig);margin:18px 0 6px}
+.eff{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mute)}.eff b{font:600 28px "IBM Plex Mono";color:var(--ink)}
+.cd{font:600 56px "IBM Plex Mono";letter-spacing:-.04em;margin-top:10px}
+.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}.dark p,.dark .k{color:#A7ADB8}.dark .btn{background:var(--paper);color:var(--ink)}.dark .btn:hover{background:var(--road)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.flow div{padding:26px 22px 0 0;position:relative}.flow div:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;background:var(--sig);border-radius:50%}
+.flow b{font:800 22px Archivo;font-stretch:112%;display:block;margin:10px 0 6px}.flow p{margin:0;color:var(--mute);font-size:15px;padding-right:12px}
+.priv{background:var(--ink);color:var(--paper)}.priv h2{color:var(--paper)}.priv .sub{color:#A7ADB8}
+.priv ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.priv li{border:1px solid #2B3038;border-radius:var(--r);padding:22px;font-size:15.5px;color:#C9CED6}.priv li b{display:block;color:var(--road);font:600 13px "IBM Plex Mono";margin-bottom:8px;letter-spacing:.06em}
+footer{padding:36px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.in.rv,.in .rv{opacity:1;transform:none}
+@media(max-width:860px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.bento,.flow,.priv ul{grid-template-columns:1fr}.s2,.s3,.s4{grid-column:auto}.flow div{padding-bottom:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.route{stroke-dashoffset:0}}
+</style></head><body>
+<header><div class="wrap"><div class="logo"><i></i>SmartRide</div><nav><a href="#live">Live</a><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav><button class="btn">Open app</button></div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <div class="tag rv"><span class="dot"></span>Device online · Visakhapatnam</div>
+  <h1 class="rv" style="--d:.1s">Your vehicle,<br>watching <em>over you.</em></h1>
+  <p class="lede rv" style="--d:.2s">Safety that runs on the vehicle, not your phone. Live location, a speed buzzer that works offline, theft and tamper alerts, and a family view. The legal limit always wins.</p>
+  <div class="row rv" style="--d:.3s"><a href="#live"><button class="btn">See the live vehicle</button></a><a href="#how"><button class="btn ghost">How it works</button></a></div>
+ </div>
+ <div class="panel rv" style="--d:.2s" aria-label="Live speed demo">
+  <div class="top"><span>Vehicle SMR001</span><span class="mono" id="clock">--:--:--</span></div>
+  <div class="gauge">
+   <svg viewBox="0 0 200 120"><path class="arc bg" pathLength="100" d="M15 105A85 85 0 0 1 185 105"/><path id="val" class="arc val" pathLength="100" stroke-dasharray="0 100" d="M15 105A85 85 0 0 1 185 105"/>
+   <line x1="147" y1="42" x2="156" y2="34" stroke="#F1EEE6" stroke-width="2.5"/></svg>
+   <div class="read"><b id="spd">0</b><span>km/h</span></div>
+  </div>
+  <div class="state"><span>Limit <b class="mono">50</b> · buzzer at +3</span><span class="pill" id="pill">Within limit</span></div>
+ </div>
+</div>
+<div class="road" aria-hidden="true"></div>
+
+<section id="live"><div class="wrap">
+ <h2 class="rv">Everything the road asks of you, in one place.</h2>
+ <p class="sub rv">Six tools, one dashboard. Each runs on the device first and reports to the cloud second.</p>
+ <div class="bento">
+  <div class="c s4 rv" id="mapc"><div class="k">Live location</div><h3>Follow the ride in real time</h3><p>Position and speed stream from the vehicle over 4G.</p>
+   <svg class="map" viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice"><path class="st" d="M0 140H600M0 60H600M120 0V190M330 0V190M500 0V190"/><path class="st t" d="M0 100L600 120M220 0L260 190M420 0L400 190"/>
+   <path class="route" pathLength="1" d="M40 140H120V60H330V120L500 125"/><g><circle class="ping" cx="500" cy="125" r="8"/><circle cx="500" cy="125" r="7" fill="#E8431A" stroke="#15181D" stroke-width="3"/></g></svg></div>
+  <div class="c s2 rv" style="--d:.1s"><div class="k">Security mode</div><h3>Parked? Armed.</h3><p>Movement and tamper detection while you're away.</p>
+   <div class="sw"><span class="mono" id="armt">DISARMED</span><button class="tog" id="arm" aria-pressed="false" aria-label="Arm security mode"></button></div></div>
+  <div class="c s2 rv"><div class="k">Route planner</div><h3>Preferred vs. legal</h3>
+   <input type="range" id="pref" min="20" max="90" value="40" aria-label="Preferred speed">
+   <div class="eff"><span>You choose <b id="p1">40</b></span><span>Route uses <b id="p2">40</b></span></div></div>
+  <div class="c s2 rv" style="--d:.1s"><div class="k">Helmet reminder</div><h3>Your word, on record</h3><p>Self-confirmed before the trip. We don't claim to detect it.</p>
+   <div class="sw"><span id="helt" class="mono">NOT CONFIRMED</span><button class="btn ghost" id="hel">I'm wearing it</button></div></div>
+  <div class="c s2 dark rv" style="--d:.2s"><div class="k">Emergency · experimental</div><h3>Cancel window</h3><p>A possible crash starts a countdown. Cancel it, or family is alerted.</p>
+   <div class="cd" id="cd">10</div><div class="row" style="margin-top:12px"><button class="btn" id="sim">Run demo</button><button class="btn" id="can" hidden>Cancel</button></div></div>
+  <div class="c s3 rv"><div class="k">Road conditions</div><h3>Rough roads, aggregated</h3><p>Hotspots combine many riders and are de-identified. Confidence appears after calibration.</p></div>
+  <div class="c s3 rv" style="--d:.1s"><div class="k">Family view</div><h3>Only what you share</h3><p>Trusted contacts see location and alerts. Ordinary overspeed is never sent to police.</p></div>
+ </div>
+</div></section>
+
+<section id="how" style="padding-top:20px"><div class="wrap">
+ <h2 class="rv">From sensor to your screen.</h2><p class="sub rv">Local safety first. The buzzer works with no signal at all.</p>
+ <div class="flow">
+  <div class="rv"><span class="k mono">01</span><b>ESP32</b><p>GNSS, IMU, tamper input and buzzer on one board.</p></div>
+  <div class="rv" style="--d:.1s"><span class="k mono">02</span><b>4G · MQTT/TLS</b><p>Per-device credentials, offline queue, deduped events.</p></div>
+  <div class="rv" style="--d:.2s"><span class="k mono">03</span><b>FastAPI + PostGIS</b><p>Telemetry, alerts, routes and road observations.</p></div>
+  <div class="rv" style="--d:.3s"><span class="k mono">04</span><b>Flutter app</b><p>Rider and family views. No broker credentials inside.</p></div>
+ </div>
+</div></section>
+
+<section class="priv" id="privacy"><div class="wrap">
+ <h2 class="rv">Honest by design.</h2><p class="sub rv">No fake claims. Anything unvalidated says so.</p>
+ <ul><li class="rv"><b>EXPERIMENTAL</b>Crash and road-condition detection stay labelled until validated on real data.</li>
+ <li class="rv" style="--d:.1s"><b>PRIVATE</b>Ordinary overspeed is never reported to police. Hazards are aggregated and de-identified.</li>
+ <li class="rv" style="--d:.2s"><b>SELF-CONFIRMED</b>The helmet reminder is a checkbox you control, not a sensor claim.</li></ul>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© SmartRide · ESP32 · FastAPI · Flutter</span><span class="mono">Simulation build</span></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add('in'),io.unobserve(x.target))),{threshold:.15});
+document.querySelectorAll('.rv,#mapc').forEach(n=>io.observe(n));
+setTimeout(()=>document.querySelectorAll('.hero .rv').forEach(n=>n.classList.add('in')),50);
+const LIMIT=50,TOL=3,path=[38,42,47,51,54,49,44,41,46,52,56,48,43];let i=0,cur=0;
+function tick(){const t=path[i++%path.length];cur=t;$('spd').textContent=t;const v=$('val'),over=t>LIMIT+TOL;
+ v.setAttribute('stroke-dasharray',(t/80*100)+' 100');v.classList.toggle('over',over);
+ $('pill').textContent=over?'Over limit · buzzer':'Within limit';$('pill').classList.toggle('over',over)}
+setTimeout(()=>{tick();setInterval(tick,2200)},500);
+setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('en-GB'),1000);
+$('arm').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('armt').textContent=on?'ARMED':'DISARMED'};
+$('pref').oninput=e=>{const v=+e.target.value;$('p1').textContent=v;$('p2').textContent=Math.min(v,LIMIT)};
+$('hel').onclick=()=>{$('helt').textContent='CONFIRMED';$('hel').textContent='Confirmed ✓';$('helt').style.color='var(--ok)'};
+let timer;const stop=m=>{clearInterval(timer);$('can').hidden=true;$('sim').hidden=false;$('cd').textContent=m};
+$('sim').onclick=()=>{let n=10;$('cd').textContent=n;$('sim').hidden=true;$('can').hidden=false;
+ timer=setInterval(()=>{n--;$('cd').textContent=n;if(n<=0)stop('Alert sent (demo)')},1000)};
+$('can').onclick=()=>stop('Cancelled');
+</script></body></html>
